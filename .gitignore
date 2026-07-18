@@ -1,0 +1,28 @@
+# WordPress core — not tracked (only the custom theme is versioned)
+/wp-admin/
+/wp-includes/
+/wp-*.php
+/index.php
+/xmlrpc.php
+/license.txt
+/readme.html
+/router.php
+wp-config.php
+/wp-content/uploads/
+/wp-content/upgrade/
+/wp-content/cache/
+
+# Keep default WP bundled themes/plugins out of the repo
+/wp-content/themes/twenty*/
+/wp-content/plugins/akismet/
+/wp-content/plugins/hello.php
+
+# Build artifacts
+/greenio-theme.zip
+node_modules/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+
+# Theme composer artifacts kept: vendor/ IS committed so the theme runs out-of-the-box

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600">
+  <rect width="600" height="600" fill="#F5F1E6"/>
+  <g transform="translate(300 280)">
+    <ellipse cx="0" cy="150" rx="120" ry="18" fill="#e7e3d6"/>
+    <path d="M-70 -60 h140 a20 20 0 0 1 20 20 v140 a30 30 0 0 1 -30 30 h-120 a30 30 0 0 1 -30 -30 v-140 a20 20 0 0 1 20 -20 z" fill="#D97706"/>
+    <rect x="-55" y="-30" width="110" height="80" rx="8" fill="#FCFBF7"/>
+    <rect x="-40" y="-95" width="80" height="45" rx="10" fill="#15803D"/>
+    <text x="0" y="20" font-family="Georgia, serif" font-size="34" fill="#15803D" text-anchor="middle" font-weight="bold">Greenio</text>
+  </g>
+  <text x="300" y="500" font-family="Arial, sans-serif" font-size="20" fill="#6B7264" text-anchor="middle">Product Image</text>
+</svg>
