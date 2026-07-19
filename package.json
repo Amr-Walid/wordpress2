@@ -1,0 +1,23 @@
+{
+  "name": "webapp",
+  "version": "1.0.0",
+  "description": "WordPress custom theme project. See the `genspark_ai_developer` branch / open PR for the Greenio Honey & Teas theme.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Amr-Walid/wordpress2.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Amr-Walid/wordpress2/issues"
+  },
+  "homepage": "https://github.com/Amr-Walid/wordpress2#readme",
+  "dependencies": {
+    "playwright": "^1.61.1"
+  }
+}
