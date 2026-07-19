@@ -32,10 +32,10 @@ const css = `
   .url { margin-left:20px;background:#fff;border-radius:8px;height:28px;flex:1;max-width:520px;display:flex;align-items:center;padding:0 14px;font-size:13px;color:#6B7264; }
   .browser img { width:100%; display:block; }
   /* phone frame */
-  .phone { width:330px; border-radius:44px; background:#1F2417; padding:14px; box-shadow:0 40px 90px rgba(0,0,0,.4); position:relative; }
-  .phone .notch{position:absolute;top:22px;left:50%;transform:translateX(-50%);width:120px;height:26px;background:#1F2417;border-radius:14px;z-index:3;}
-  .phone .scr{border-radius:32px;overflow:hidden;background:#fff;height:660px;}
-  .phone .scr img{width:100%;display:block;}
+  .phone { width:340px; border-radius:46px; background:#1F2417; padding:15px; box-shadow:0 40px 90px rgba(0,0,0,.4); position:relative; }
+  .phone .notch{position:absolute;top:24px;left:50%;transform:translateX(-50%);width:118px;height:26px;background:#1F2417;border-radius:14px;z-index:3;}
+  .phone .scr{border-radius:34px;overflow:hidden;background:#fff;height:680px;}
+  .phone .scr img{width:100%;height:100%;display:block;object-fit:cover;object-position:top;}
   .footer-badge{position:absolute;bottom:36px;left:80px;display:flex;align-items:center;gap:14px;z-index:2;}
   .logo-chip{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.15);display:grid;place-items:center;font-size:26px;border:2px solid rgba(255,255,255,.5);}
 `;
