@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gig 1 — WordPress Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; background: #0a0e1a; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; font-family: 'Manrope', sans-serif; }
+
+  .stage {
+    width: 1280px; height: 769px;
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(1200px 700px at 85% 30%, rgba(52, 121, 255, 0.18), transparent 60%),
+      radial-gradient(900px 600px at 10% 90%, rgba(255, 155, 66, 0.12), transparent 60%),
+      linear-gradient(135deg, #0a0e1a 0%, #131a2e 50%, #0d1424 100%);
+    color: white;
+  }
+
+  /* Subtle grid overlay */
+  .grid-bg {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+  }
+
+  /* Top ribbon */
+  .top-ribbon {
+    position: absolute; top: 32px; left: 60px; right: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 5;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 800; letter-spacing: 0.02em;
+  }
+  .brand-dot {
+    width: 32px; height: 32px; border-radius: 8px;
+    background: linear-gradient(135deg, #3479ff, #6ea8ff);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 900;
+    box-shadow: 0 8px 24px rgba(52, 121, 255, 0.4);
+  }
+  .brand-text { font-size: 15px; }
+  .brand-text small { display: block; font-size: 10px; color: #7d8ba8; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; margin-top: -2px; }
+
+  .top-right { display: flex; align-items: center; gap: 20px; font-size: 12px; color: #8b98b5; font-weight: 500; }
+  .star-rating { display: flex; align-items: center; gap: 6px; }
+  .star-rating span { color: white; font-weight: 700; font-size: 13px; }
+
+  /* Main content grid */
+  .content {
+    position: absolute; inset: 0;
+    display: grid; grid-template-columns: 1fr 500px;
+    padding: 100px 60px 60px 60px;
+    gap: 40px;
+    z-index: 4;
+  }
+
+  /* Left column - Text */
+  .left {
+    display: flex; flex-direction: column; justify-content: center;
+    align-items: flex-start;
+  }
+
+  .tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 16px;
+    background: rgba(52, 121, 255, 0.12);
+    border: 1px solid rgba(52, 121, 255, 0.3);
+    border-radius: 100px;
+    font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    color: #6ea8ff;
+    margin-bottom: 24px;
+  }
+  .tag::before {
+    content: ''; width: 6px; height: 6px; border-radius: 50%; background: #6ea8ff;
+    box-shadow: 0 0 12px #6ea8ff;
+  }
+
+  h1.headline {
+    font-size: 62px;
+    font-weight: 800;
+    line-height: 1.02;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+  }
+  h1.headline .accent {
+    font-family: 'Instrument Serif', serif;
+    font-weight: 400;
+    font-style: italic;
+    background: linear-gradient(120deg, #6ea8ff 0%, #a3c4ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    letter-spacing: -0.01em;
+  }
+
+  .subline {
+    font-size: 15px; color: #a8b3cc; font-weight: 500;
+    line-height: 1.5; max-width: 460px;
+    margin-bottom: 28px;
+  }
+  .subline b { color: white; font-weight: 700; }
+
+  /* Feature chips */
+  .chips {
+    display: flex; flex-wrap: wrap; gap: 8px;
+    margin-bottom: 32px;
+  }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 8px 14px;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    font-size: 12px; font-weight: 600;
+    color: #d8ddea;
+  }
+  .chip svg { width: 14px; height: 14px; color: #6ea8ff; }
+
+  /* CTA */
+  .cta-row { display: flex; align-items: center; gap: 20px; }
+  .cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 28px;
+    background: linear-gradient(135deg, #3479ff, #5b93ff);
+    color: white;
+    border-radius: 12px;
+    font-size: 15px; font-weight: 700; letter-spacing: 0.02em;
+    box-shadow: 0 10px 30px rgba(52, 121, 255, 0.35), inset 0 1px 0 rgba(255,255,255,0.2);
+    text-transform: uppercase;
+  }
+  .cta svg { width: 16px; height: 16px; }
+
+  .years {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .years-num { font-size: 36px; font-weight: 800; line-height: 1;
+    background: linear-gradient(120deg, #ffffff, #a3c4ff);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .years-lbl { font-size: 11px; color: #8b98b5; text-transform: uppercase; letter-spacing: 0.14em; font-weight: 600; line-height: 1.3; }
+
+  /* Right column - Portrait */
+  .right {
+    position: relative;
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+
+  .portrait-wrap {
+    position: relative;
+    width: 460px; height: 580px;
+    display: flex; align-items: flex-end; justify-content: center;
+  }
+
+  /* Glowing backdrop for the portrait */
+  .portrait-wrap::before {
+    content: '';
+    position: absolute;
+    left: 50%; top: 50%; transform: translate(-50%, -50%);
+    width: 380px; height: 380px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(52,121,255,0.35) 0%, rgba(52,121,255,0.08) 40%, transparent 70%);
+    filter: blur(10px);
+  }
+
+  /* Decorative ring */
+  .ring {
+    position: absolute;
+    left: 50%; top: 45%; transform: translate(-50%, -50%);
+    width: 440px; height: 440px;
+    border-radius: 50%;
+    border: 1px dashed rgba(110, 168, 255, 0.35);
+  }
+  .ring::after {
+    content: ''; position: absolute;
+    inset: -30px; border-radius: 50%;
+    border: 1px solid rgba(110, 168, 255, 0.12);
+  }
+
+  .portrait {
+    position: relative;
+    width: 460px; height: auto;
+    filter: drop-shadow(0 25px 60px rgba(0,0,0,0.5)) drop-shadow(0 0 40px rgba(52,121,255,0.2));
+    z-index: 2;
+  }
+
+  /* Floating cards around portrait */
+  .float-card {
+    position: absolute;
+    background: rgba(20, 27, 45, 0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px;
+    padding: 12px 16px;
+    display: flex; align-items: center; gap: 10px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+    z-index: 3;
+  }
+  .float-card .icon {
+    width: 34px; height: 34px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .float-card .txt { display: flex; flex-direction: column; }
+  .float-card .txt .big { font-size: 14px; font-weight: 700; color: white; line-height: 1.1; }
+  .float-card .txt .sm { font-size: 10px; color: #8b98b5; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; margin-top: 2px; }
+
+  .card-1 { top: 40px; left: -30px; }
+  .card-1 .icon { background: linear-gradient(135deg, #21759b, #46a2c9); color: white; font-weight: 900; font-size: 16px; font-family: 'Georgia'; }
+  .card-2 { top: 200px; right: -20px; }
+  .card-2 .icon { background: linear-gradient(135deg, #ffb800, #ff9500); color: white; }
+  .card-3 { bottom: 60px; left: -20px; }
+  .card-3 .icon { background: linear-gradient(135deg, #10b981, #059669); color: white; }
+
+  /* Bottom badges strip */
+  .badges {
+    position: absolute; bottom: 30px; left: 60px; right: 60px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 24px;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    backdrop-filter: blur(10px);
+    z-index: 5;
+  }
+  .badge {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 700; color: #d8ddea;
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .badge svg { width: 16px; height: 16px; color: #6ea8ff; }
+  .badge-sep { width: 1px; height: 16px; background: rgba(255,255,255,0.1); }
+
+  /* Small deco */
+  .deco-line {
+    position: absolute; left: 60px; top: 45%;
+    width: 30px; height: 1px; background: linear-gradient(90deg, transparent, #6ea8ff, transparent);
+  }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="grid-bg"></div>
+
+    <!-- Top ribbon -->
+    <div class="top-ribbon">
+      <div class="brand">
+        <div class="brand-dot">A</div>
+        <div class="brand-text">
+          Amr Walid
+          <small>WordPress Expert</small>
+        </div>
+      </div>
+      <div class="top-right">
+        <div class="star-rating">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="#ffb800"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <span>5.0</span> · Top Rated
+        </div>
+      </div>
+    </div>
+
+    <!-- Main -->
+    <div class="content">
+      <div class="left">
+        <div class="tag">Custom WordPress Development</div>
+
+        <h1 class="headline">
+          I will design<br>
+          <span class="accent">& develop</span> custom<br>
+          WordPress websites
+        </h1>
+
+        <p class="subline">
+          Premium, fully-responsive WordPress websites built from scratch —
+          <b>no bloated templates.</b> Carbon Fields, WooCommerce & clean code.
+        </p>
+
+        <div class="chips">
+          <div class="chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Fully Responsive
+          </div>
+          <div class="chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            SEO Optimized
+          </div>
+          <div class="chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            Custom Theme
+          </div>
+          <div class="chip">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            WooCommerce
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <div class="cta">
+            Contact Me
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+          <div class="years">
+            <div class="years-num">5+</div>
+            <div class="years-lbl">Years<br>Experience</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Portrait -->
+      <div class="right">
+        <div class="portrait-wrap">
+          <div class="ring"></div>
+
+          <div class="float-card card-1">
+            <div class="icon">W</div>
+            <div class="txt">
+              <div class="big">WordPress</div>
+              <div class="sm">Certified Expert</div>
+            </div>
+          </div>
+
+          <div class="float-card card-2">
+            <div class="icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+            </div>
+            <div class="txt">
+              <div class="big">Fast Delivery</div>
+              <div class="sm">Within 5 Days</div>
+            </div>
+          </div>
+
+          <div class="float-card card-3">
+            <div class="icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 12l2 2 4-4"/><path d="M21 12c0 4.97-4.03 9-9 9s-9-4.03-9-9 4.03-9 9-9 9 4.03 9 9z"/></svg>
+            </div>
+            <div class="txt">
+              <div class="big">100% Satisfaction</div>
+              <div class="sm">Money-Back</div>
+            </div>
+          </div>
+
+          <img class="portrait" src="assets/amr-nobg.png" alt="Amr Walid — WordPress Developer">
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom badges strip -->
+    <div class="badges">
+      <div class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        100% Satisfaction
+      </div>
+      <div class="badge-sep"></div>
+      <div class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        24/7 Support
+      </div>
+      <div class="badge-sep"></div>
+      <div class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Fast Delivery
+      </div>
+      <div class="badge-sep"></div>
+      <div class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        Premium Quality
+      </div>
+      <div class="badge-sep"></div>
+      <div class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        SEO Optimized
+      </div>
+    </div>
+  </div>
+</body>
+</html>

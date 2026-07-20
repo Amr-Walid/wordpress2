@@ -26,3 +26,7 @@ node_modules/
 Thumbs.db
 
 # Theme composer artifacts kept: vendor/ IS committed so the theme runs out-of-the-box
+
+# Local scratch (uploaded zip + extraction)
+/project.zip
+/project_extracted/
