@@ -30,3 +30,6 @@ Thumbs.db
 # Local scratch (uploaded zip + extraction)
 /project.zip
 /project_extracted/
+/amr-fiverr-gigs.zip
+/amr-gigs-bundle/
+/gig-exports/
