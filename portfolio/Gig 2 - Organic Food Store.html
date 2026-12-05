@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gig 2 — Organic Food Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;1,9..144,600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; background: #f4ede0; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; font-family: 'Manrope', sans-serif; }
+
+  .stage {
+    width: 1280px; height: 769px;
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(1000px 800px at 90% 100%, #d4a574 0%, transparent 55%),
+      radial-gradient(900px 700px at 5% 5%, #f0e2c0 0%, transparent 60%),
+      linear-gradient(160deg, #f4ede0 0%, #e8d9b8 100%);
+    color: #2b3f26;
+  }
+
+  /* Botanical decoration - leaves */
+  .leaf-deco {
+    position: absolute;
+    opacity: 0.15;
+    color: #2b6b2f;
+  }
+  .leaf-1 { top: -40px; right: -40px; width: 240px; transform: rotate(20deg); }
+  .leaf-2 { bottom: -60px; left: -60px; width: 260px; transform: rotate(-30deg); }
+
+  /* Honeycomb pattern */
+  .honeycomb {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 30%, rgba(216, 156, 66, 0.06) 0%, transparent 8%),
+      radial-gradient(circle at 80% 70%, rgba(216, 156, 66, 0.06) 0%, transparent 8%),
+      radial-gradient(circle at 50% 50%, rgba(216, 156, 66, 0.04) 0%, transparent 6%);
+  }
+
+  /* Top ribbon */
+  .top-ribbon {
+    position: absolute; top: 28px; left: 50px; right: 50px;
+    display: flex; align-items: center; justify-content: space-between;
+    z-index: 5;
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .brand-logo {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: #2b6b2f;
+    display: flex; align-items: center; justify-content: center;
+    color: #f9d976;
+  }
+  .brand-text {
+    font-family: 'Fraunces', serif;
+    font-size: 17px; font-weight: 700;
+    color: #2b6b2f;
+    line-height: 1;
+  }
+  .brand-text small {
+    display: block; font-family: 'Manrope', sans-serif;
+    font-size: 10px; color: #7d8f5a; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .top-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px;
+    background: white;
+    border: 1px solid rgba(43, 107, 47, 0.15);
+    border-radius: 100px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: #2b6b2f;
+    box-shadow: 0 4px 12px rgba(43, 107, 47, 0.08);
+  }
+  .top-tag::before {
+    content: '★'; color: #d89c42; font-size: 12px;
+  }
+
+  /* Main layout */
+  .content {
+    position: absolute; inset: 0;
+    padding: 100px 50px 90px 50px;
+    display: grid;
+    grid-template-columns: 480px 1fr;
+    gap: 40px;
+    z-index: 4;
+  }
+
+  /* Left column */
+  .left {
+    display: flex; flex-direction: column; justify-content: center;
+  }
+
+  .kicker {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+    color: #d89c42;
+    margin-bottom: 20px;
+  }
+  .kicker-line {
+    width: 30px; height: 2px; background: #d89c42;
+  }
+
+  h1.headline {
+    font-family: 'Fraunces', serif;
+    font-size: 58px;
+    font-weight: 700;
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    color: #1e3a1a;
+    margin-bottom: 22px;
+  }
+  h1.headline em {
+    font-style: italic;
+    font-weight: 600;
+    color: #d89c42;
+  }
+
+  .subline {
+    font-size: 15px; color: #5a6b47; font-weight: 500;
+    line-height: 1.55;
+    margin-bottom: 28px;
+    max-width: 420px;
+  }
+  .subline b { color: #2b3f26; font-weight: 700; }
+
+  /* Feature list */
+  .feature-list {
+    display: flex; flex-direction: column; gap: 12px;
+    margin-bottom: 30px;
+  }
+  .feature-item {
+    display: flex; align-items: center; gap: 12px;
+    font-size: 13px; font-weight: 600; color: #2b3f26;
+  }
+  .feature-check {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: #2b6b2f;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    color: white;
+  }
+
+  /* CTA */
+  .cta-row {
+    display: flex; align-items: center; gap: 20px;
+  }
+  .cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 16px 26px;
+    background: #2b6b2f;
+    color: white;
+    border-radius: 100px;
+    font-size: 14px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase;
+    box-shadow: 0 10px 24px rgba(43, 107, 47, 0.3);
+  }
+  .cta svg { width: 16px; height: 16px; }
+
+  .devby {
+    font-size: 11px; color: #7d8f5a; font-weight: 600;
+    line-height: 1.3;
+  }
+  .devby b { color: #2b6b2f; font-weight: 800; }
+
+  /* Right column - mockup */
+  .right {
+    position: relative;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .mockup-shell {
+    position: relative;
+    width: 100%; max-width: 680px;
+  }
+  .mockup-shell img {
+    width: 100%;
+    display: block;
+    filter: drop-shadow(0 30px 60px rgba(43, 107, 47, 0.25)) drop-shadow(0 10px 20px rgba(0,0,0,0.15));
+  }
+
+  /* Floating price tag */
+  .price-tag {
+    position: absolute;
+    top: 20px; right: -10px;
+    background: #d89c42;
+    color: white;
+    padding: 18px 20px;
+    border-radius: 16px;
+    box-shadow: 0 15px 30px rgba(216, 156, 66, 0.4);
+    transform: rotate(4deg);
+    z-index: 3;
+  }
+  .price-tag .lbl {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase;
+    opacity: 0.9;
+  }
+  .price-tag .big {
+    font-family: 'Fraunces', serif;
+    font-size: 22px; font-weight: 700; line-height: 1;
+    margin-top: 4px;
+  }
+
+  /* Floating organic badge */
+  .organic-badge {
+    position: absolute;
+    bottom: 40px; left: -30px;
+    width: 100px; height: 100px;
+    background: #1e3a1a;
+    color: #f9d976;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    box-shadow: 0 15px 40px rgba(30, 58, 26, 0.4);
+    transform: rotate(-8deg);
+    z-index: 3;
+  }
+  .organic-badge .inner {
+    display: flex; flex-direction: column;
+    align-items: center;
+    line-height: 1;
+    padding: 8px;
+  }
+  .organic-badge .n {
+    font-family: 'Fraunces', serif;
+    font-size: 24px; font-weight: 700;
+  }
+  .organic-badge .t {
+    font-size: 8px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+    margin-top: 4px;
+    color: white;
+  }
+  .organic-badge::before {
+    content: ''; position: absolute; inset: 6px;
+    border: 1px dashed rgba(249, 217, 118, 0.4);
+    border-radius: 50%;
+  }
+
+  /* Bottom badges */
+  .badges {
+    position: absolute; bottom: 24px; left: 50px; right: 50px;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px;
+    background: white;
+    border: 1px solid rgba(43, 107, 47, 0.1);
+    border-radius: 100px;
+    box-shadow: 0 10px 30px rgba(43, 107, 47, 0.08);
+    z-index: 5;
+  }
+  .badge {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 700; color: #2b3f26;
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .badge svg { width: 15px; height: 15px; color: #d89c42; }
+  .badge-sep { width: 1px; height: 14px; background: rgba(43, 107, 47, 0.15); }
+
+  /* Author signature bottom-left corner outside */
+  .signature {
+    position: absolute; bottom: 78px; left: 50px;
+    display: flex; align-items: center; gap: 10px;
+    z-index: 5;
+  }
+  .signature-avatar {
+    width: 34px; height: 34px; border-radius: 50%;
+    overflow: hidden;
+    border: 2px solid white;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+  .signature-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .signature-txt { font-size: 11px; color: #5a6b47; font-weight: 600; }
+  .signature-txt b { color: #2b3f26; font-weight: 800; }
+</style>
+</head>
+<body>
+  <div class="stage">
+    <div class="honeycomb"></div>
+
+    <!-- Botanical leaf decorations -->
+    <svg class="leaf-deco leaf-1" viewBox="0 0 200 200" fill="currentColor">
+      <path d="M100 20 C 60 60, 40 100, 60 160 C 100 140, 140 100, 160 40 C 130 30, 110 25, 100 20 Z"/>
+      <path d="M100 20 L 90 155" stroke="currentColor" stroke-width="1" fill="none" opacity="0.5"/>
+    </svg>
+    <svg class="leaf-deco leaf-2" viewBox="0 0 200 200" fill="currentColor">
+      <path d="M100 20 C 60 60, 40 100, 60 160 C 100 140, 140 100, 160 40 C 130 30, 110 25, 100 20 Z"/>
+    </svg>
+
+    <!-- Top ribbon -->
+    <div class="top-ribbon">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2 C 8 6, 6 10, 8 16 C 12 14, 16 10, 18 4 C 15 3, 13 2.5, 12 2 Z"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          Greenio
+          <small>Organic · WooCommerce</small>
+        </div>
+      </div>
+      <div class="top-tag">Custom WordPress · Carbon Fields</div>
+    </div>
+
+    <!-- Main -->
+    <div class="content">
+      <div class="left">
+        <div class="kicker">
+          <span class="kicker-line"></span>
+          E-Commerce Specialty
+        </div>
+
+        <h1 class="headline">
+          I will build<br>
+          your <em>organic</em><br>
+          food store<br>
+          on WordPress
+        </h1>
+
+        <p class="subline">
+          Beautiful, conversion-focused e-commerce for <b>honey, tea, herbs & organic goods</b> — powered by WooCommerce and a bespoke Carbon Fields builder.
+        </p>
+
+        <div class="feature-list">
+          <div class="feature-item">
+            <div class="feature-check">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Full WooCommerce Setup
+          </div>
+          <div class="feature-item">
+            <div class="feature-check">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Custom Product Pages & CPTs
+          </div>
+          <div class="feature-item">
+            <div class="feature-check">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            Payment Gateway Integration
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <div class="cta">
+            Contact Me
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: mockup -->
+      <div class="right">
+        <div class="mockup-shell">
+          <img src="assets/greenio-mockup.png" alt="Greenio organic e-commerce website">
+
+          <div class="organic-badge">
+            <div class="inner">
+              <div class="n">100%</div>
+              <div class="t">Organic<br>Design</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author signature -->
+    <div class="signature">
+      <div class="signature-avatar">
+        <img src="assets/amr-real.png" alt="Amr">
+      </div>
+      <div class="signature-txt">
+        By <b>Amr Walid</b> · WordPress Expert
+      </div>
+    </div>
+
+    <!-- Bottom badges -->
+    <div class="badges">
+      <div class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        100% Satisfaction
+      </div>
+      <div class="badge-sep"></div>
+      <div class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        24/7 Support
+      </div>
+      <div class="badge-sep"></div>
+      <div class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Fast Delivery
+      </div>
+      <div class="badge-sep"></div>
+      <div class="badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        SEO Optimized
+      </div>
+    </div>
+  </div>
+</body>
+</html>
